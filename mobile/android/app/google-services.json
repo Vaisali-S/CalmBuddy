@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1096179015188",
+    "project_id": "calmbuddy-3107",
+    "storage_bucket": "calmbuddy-3107.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096179015188:android:a5333d21c1a048d9f05101",
+        "android_client_info": {
+          "package_name": "com.calmbuddy"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeMxMTb2F_WUCZQTGxV1aPTvza7KfAm38"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
