@@ -2,6 +2,8 @@ import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
+import userRoutes from './routes/userRoutes.js';
+app.use('/api/users', userRoutes);
 
 const app = express();
 

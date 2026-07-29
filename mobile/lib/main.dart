@@ -9,6 +9,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
   await Hive.initFlutter();
+  await Hive.openBox('settings');
+  await Hive.openBox('user_prefs');
   await Firebase.initializeApp();
 
   runApp(const ProviderScope(child: CalmBuddyApp()));
