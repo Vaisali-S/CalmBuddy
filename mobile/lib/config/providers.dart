@@ -3,10 +3,17 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../data/remote/auth_service.dart';
 import '../data/remote/api_client.dart';
 import '../data/repositories/chat_repository.dart';
+import '../data/repositories/mood_repository.dart';
+import '../data/models/mood_entry.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(ref.watch(authServiceProvider)));
 final chatRepositoryProvider = Provider<ChatRepository>((ref) => ChatRepository(ref.watch(apiClientProvider)));
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
+final moodRepositoryProvider = Provider<MoodRepository>((ref) => MoodRepository(ref.watch(apiClientProvider)));
+
+final moodTimelineProvider = FutureProvider<List<MoodEntry>>((ref) {
+  return ref.watch(moodRepositoryProvider).getTimeline();
+});
 
 final authStateProvider = StreamProvider<User?>((ref) {
   return ref.watch(authServiceProvider).authStateChanges;

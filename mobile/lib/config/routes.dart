@@ -8,6 +8,7 @@ import '../presentation/auth/login_screen.dart';
 import '../presentation/ai_preferences/ai_preferences_screen.dart';
 import '../presentation/home/home_screen.dart';
 import '../presentation/chat/chat_screen.dart';
+import '../presentation/dashboard/progress_dashboard_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -19,5 +20,6 @@ final appRouter = GoRouter(
     GoRoute(path: '/ai-preferences', builder: (c, s) => const AIPreferencesScreen()),
     GoRoute(path: '/home', builder: (c, s) => const HomeScreen()),
     GoRoute(path: '/chat', builder: (c, s) => const ChatScreen()),
+    GoRoute(path: '/dashboard', builder: (c, s) => const ProgressDashboardScreen()),
   ],
 );
