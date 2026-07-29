@@ -5,14 +5,23 @@ import '../data/remote/api_client.dart';
 import '../data/repositories/chat_repository.dart';
 import '../data/repositories/mood_repository.dart';
 import '../data/models/mood_entry.dart';
+import '../data/repositories/journal_repository.dart';
+import '../data/local/journal_draft_store.dart';
+import '../data/models/journal_entry.dart';
 
 final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(ref.watch(authServiceProvider)));
 final chatRepositoryProvider = Provider<ChatRepository>((ref) => ChatRepository(ref.watch(apiClientProvider)));
 final authServiceProvider = Provider<AuthService>((ref) => AuthService());
 final moodRepositoryProvider = Provider<MoodRepository>((ref) => MoodRepository(ref.watch(apiClientProvider)));
+final journalRepositoryProvider = Provider<JournalRepository>((ref) => JournalRepository(ref.watch(apiClientProvider)));
+final journalDraftStoreProvider = Provider<JournalDraftStore>((ref) => JournalDraftStore());
 
 final moodTimelineProvider = FutureProvider<List<MoodEntry>>((ref) {
   return ref.watch(moodRepositoryProvider).getTimeline();
+});
+
+final journalEntriesProvider = FutureProvider.autoDispose<List<JournalEntry>>((ref) {
+  return ref.watch(journalRepositoryProvider).getEntries();
 });
 
 final authStateProvider = StreamProvider<User?>((ref) {

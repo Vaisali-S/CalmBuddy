@@ -9,6 +9,8 @@ import '../presentation/ai_preferences/ai_preferences_screen.dart';
 import '../presentation/home/home_screen.dart';
 import '../presentation/chat/chat_screen.dart';
 import '../presentation/dashboard/progress_dashboard_screen.dart';
+import '../presentation/journal/emotional_journal_screen.dart';
+import '../presentation/journal/journal_editor_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -21,5 +23,7 @@ final appRouter = GoRouter(
     GoRoute(path: '/home', builder: (c, s) => const HomeScreen()),
     GoRoute(path: '/chat', builder: (c, s) => const ChatScreen()),
     GoRoute(path: '/dashboard', builder: (c, s) => const ProgressDashboardScreen()),
+    GoRoute(path: '/journal', builder: (c, s) => const EmotionalJournalScreen()),
+    GoRoute(path: '/journal/new', builder: (c, s) => const JournalEditorScreen()),
   ],
 );
