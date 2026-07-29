@@ -6,6 +6,8 @@ import '../presentation/onboarding/onboarding_screen.dart';
 import '../presentation/auth/signup_screen.dart';
 import '../presentation/auth/login_screen.dart';
 import '../presentation/ai_preferences/ai_preferences_screen.dart';
+import '../presentation/home/home_screen.dart';
+import '../presentation/chat/chat_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -15,9 +17,7 @@ final appRouter = GoRouter(
     GoRoute(path: '/signup', builder: (c, s) => const SignUpScreen()),
     GoRoute(path: '/login', builder: (c, s) => const LoginScreen()),
     GoRoute(path: '/ai-preferences', builder: (c, s) => const AIPreferencesScreen()),
-    GoRoute(
-      path: '/home',
-      builder: (c, s) => const Scaffold(body: Center(child: Text('Home Dashboard — Milestone 2'))),
-    ),
+    GoRoute(path: '/home', builder: (c, s) => const HomeScreen()),
+    GoRoute(path: '/chat', builder: (c, s) => const ChatScreen()),
   ],
 );
