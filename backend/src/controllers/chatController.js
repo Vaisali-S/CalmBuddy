@@ -52,11 +52,37 @@ export const sendMessage = async (req, res) => {
   }
 };
 
+// replace existing getConversations
 export const getConversations = async (req, res) => {
-  const convos = await Conversation.find({ firebaseUid: req.user.uid })
-    .select('title updatedAt messages')
-    .sort({ updatedAt: -1 });
-  res.json(convos);
+  const { search } = req.query;
+  const filter = { firebaseUid: req.user.uid };
+  if (search?.trim()) {
+    filter.$or = [
+      { title: { $regex: search, $options: 'i' } },
+      { 'messages.content': { $regex: search, $options: 'i' } },
+    ];
+  }
+
+  const convos = await Conversation.find(filter).sort({ updatedAt: -1 });
+
+  const result = convos.map((c) => {
+    const userEmotions = c.messages.filter((m) => m.role === 'user' && m.emotion).map((m) => m.emotion);
+    const counts = {};
+    userEmotions.forEach((e) => (counts[e] = (counts[e] || 0) + 1));
+    const dominantEmotion = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'neutral';
+    const lastMessage = c.messages[c.messages.length - 1];
+
+    return {
+      id: c._id,
+      title: c.title,
+      preview: lastMessage?.content?.slice(0, 100) || '',
+      dominantEmotion,
+      messageCount: c.messages.length,
+      updatedAt: c.updatedAt,
+    };
+  });
+
+  res.json(result);
 };
 
 export const getConversation = async (req, res) => {

@@ -8,6 +8,10 @@ import '../data/models/mood_entry.dart';
 import '../data/repositories/journal_repository.dart';
 import '../data/local/journal_draft_store.dart';
 import '../data/models/journal_entry.dart';
+import '../data/repositories/notification_repository.dart';
+import '../data/models/notification_item.dart';
+
+final notificationRepositoryProvider = Provider<NotificationRepository>((ref) => NotificationRepository(ref.watch(apiClientProvider)));
 
 final apiClientProvider = Provider<ApiClient>((ref) => ApiClient(ref.watch(authServiceProvider)));
 final chatRepositoryProvider = Provider<ChatRepository>((ref) => ChatRepository(ref.watch(apiClientProvider)));
@@ -26,4 +30,8 @@ final journalEntriesProvider = FutureProvider.autoDispose<List<JournalEntry>>((r
 
 final authStateProvider = StreamProvider<User?>((ref) {
   return ref.watch(authServiceProvider).authStateChanges;
+});
+
+final notificationsProvider = FutureProvider.autoDispose<List<NotificationItem>>((ref) {
+  return ref.watch(notificationRepositoryProvider).getAll();
 });

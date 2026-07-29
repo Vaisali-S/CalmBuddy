@@ -11,6 +11,8 @@ import '../presentation/chat/chat_screen.dart';
 import '../presentation/dashboard/progress_dashboard_screen.dart';
 import '../presentation/journal/emotional_journal_screen.dart';
 import '../presentation/journal/journal_editor_screen.dart';
+import '../presentation/conversation_history/conversation_history_screen.dart';
+import '../presentation/notifications/notifications_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -25,5 +27,7 @@ final appRouter = GoRouter(
     GoRoute(path: '/dashboard', builder: (c, s) => const ProgressDashboardScreen()),
     GoRoute(path: '/journal', builder: (c, s) => const EmotionalJournalScreen()),
     GoRoute(path: '/journal/new', builder: (c, s) => const JournalEditorScreen()),
+    GoRoute(path: '/conversation-history', builder: (c, s) => const ConversationHistoryScreen()),
+GoRoute(path: '/notifications', builder: (c, s) => const NotificationsScreen()),
   ],
 );
