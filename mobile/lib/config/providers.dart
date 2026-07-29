@@ -10,6 +10,10 @@ import '../data/local/journal_draft_store.dart';
 import '../data/models/journal_entry.dart';
 import '../data/repositories/notification_repository.dart';
 import '../data/models/notification_item.dart';
+import '../data/repositories/recommendation_repository.dart';
+import '../data/models/recommendation.dart';
+
+final recommendationRepositoryProvider = Provider<RecommendationRepository>((ref) => RecommendationRepository(ref.watch(apiClientProvider)));
 
 final notificationRepositoryProvider = Provider<NotificationRepository>((ref) => NotificationRepository(ref.watch(apiClientProvider)));
 
@@ -34,4 +38,8 @@ final authStateProvider = StreamProvider<User?>((ref) {
 
 final notificationsProvider = FutureProvider.autoDispose<List<NotificationItem>>((ref) {
   return ref.watch(notificationRepositoryProvider).getAll();
+});
+
+final todayRecommendationProvider = FutureProvider.autoDispose<DailyRecommendation>((ref) {
+  return ref.watch(recommendationRepositoryProvider).getToday();
 });

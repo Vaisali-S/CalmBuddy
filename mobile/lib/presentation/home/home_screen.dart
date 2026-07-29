@@ -68,13 +68,57 @@ class HomeScreen extends ConsumerWidget {
                   )),
                 ],
               ),
-              const SizedBox(height: 24),
+              
+                            const SizedBox(height: 24),
               Text("Today's Recommendation", style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 10),
-              _EmptyStateCard(
-                title: 'No Recommendations yet',
-                subtitle: "We'll personalize suggestions as we learn more about you.",
+              Consumer(
+                builder: (context, ref, _) {
+                  final recAsync = ref.watch(todayRecommendationProvider);
+                  return recAsync.when(
+                    loading: () => _EmptyStateCard(title: 'Loading...', subtitle: 'Personalizing your suggestions.'),
+                    error: (_, __) => _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you."),
+                    data: (rec) {
+                      if (rec.activities.isEmpty) {
+                        return _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you.");
+                      }
+                      return Column(
+                        children: [
+                          if (rec.personalNote != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 10),
+                              child: Text(rec.personalNote!, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic)),
+                            ),
+                          ...rec.activities.map((a) => Container(
+                                width: double.infinity,
+                                margin: const EdgeInsets.only(bottom: 10),
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(18)),
+                                child: Row(
+                                  children: [
+                                    Icon(_iconFor(a.type), color: c.accentStart),
+                                    const SizedBox(width: 12),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(a.title, style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                                          Text(a.description, style: Theme.of(context).textTheme.bodyMedium),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )),
+                        ],
+                      );
+                    },
+                  );
+                },
               ),
+              const SizedBox(height: 24),
+
+              
               const SizedBox(height: 24),
               GestureDetector(
                 onTap: () => context.push('/dashboard'),
@@ -172,5 +216,22 @@ class _EmptyStateCard extends StatelessWidget {
         ],
       ),
     );
+  }
+}
+
+IconData _iconFor(String type) {
+  switch (type) {
+    case 'breathing': return Icons.air;
+    case 'journal': return Icons.edit_note;
+    case 'music': return Icons.music_note;
+    case 'walk': return Icons.directions_walk;
+    case 'grounding': return Icons.spa_outlined;
+    case 'movement': return Icons.self_improvement;
+    case 'gratitude': return Icons.favorite_border;
+    case 'connect': return Icons.people_outline;
+    case 'share': return Icons.share_outlined;
+    case 'reframe': return Icons.wb_sunny_outlined;
+    case 'reflect': return Icons.auto_stories_outlined;
+    default: return Icons.check_circle_outline;
   }
 }

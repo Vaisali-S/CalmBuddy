@@ -8,6 +8,8 @@ import chatRoutes from './routes/chatRoutes.js';
 import comfortRoutes from './routes/comfortRoutes.js';
 import moodRoutes from './routes/moodRoutes.js';
 import journalRoutes from './routes/journalRoutes.js';
+import recommendationRoutes from './routes/recommendationRoutes.js';
+app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/journal', journalRoutes);
 app.use('/api/mood', moodRoutes);
 app.use('/api/users', userRoutes);
