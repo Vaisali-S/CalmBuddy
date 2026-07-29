@@ -12,6 +12,11 @@ import '../data/repositories/notification_repository.dart';
 import '../data/models/notification_item.dart';
 import '../data/repositories/recommendation_repository.dart';
 import '../data/models/recommendation.dart';
+import '../data/repositories/blessing_repository.dart';
+import '../data/models/blessing_entry.dart';
+
+final blessingRepositoryProvider = Provider<BlessingRepository>((ref) => BlessingRepository(ref.watch(apiClientProvider)));
+
 
 final recommendationRepositoryProvider = Provider<RecommendationRepository>((ref) => RecommendationRepository(ref.watch(apiClientProvider)));
 
@@ -42,4 +47,8 @@ final notificationsProvider = FutureProvider.autoDispose<List<NotificationItem>>
 
 final todayRecommendationProvider = FutureProvider.autoDispose<DailyRecommendation>((ref) {
   return ref.watch(recommendationRepositoryProvider).getToday();
+});
+
+final blessingsProvider = FutureProvider.autoDispose<BlessingsData>((ref) {
+  return ref.watch(blessingRepositoryProvider).getAll();
 });

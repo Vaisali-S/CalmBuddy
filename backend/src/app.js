@@ -9,6 +9,9 @@ import comfortRoutes from './routes/comfortRoutes.js';
 import moodRoutes from './routes/moodRoutes.js';
 import journalRoutes from './routes/journalRoutes.js';
 import recommendationRoutes from './routes/recommendationRoutes.js';
+import blessingRoutes from './routes/blessingRoutes.js';
+
+app.use('/api/blessings', blessingRoutes);
 app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/journal', journalRoutes);
 app.use('/api/mood', moodRoutes);
