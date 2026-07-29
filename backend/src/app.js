@@ -5,8 +5,10 @@ import morgan from 'morgan';
 import userRoutes from './routes/userRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
+import comfortRoutes from './routes/comfortRoutes.js';
 app.use('/api/users', userRoutes);
 app.use('/api/chat', chatRoutes);
+app.use('/api/comfort', comfortRoutes);
 
 const app = express();
 

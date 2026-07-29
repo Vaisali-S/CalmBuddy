@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../config/theme.dart';
 import '../../core/widgets/glow_orb.dart';
 import 'chat_controller.dart';
+import 'widgets/comfort_card.dart';
 
 const _prompts = [
   'Tell me a story', 'Give me some motivation', 'Make me happy',
@@ -47,6 +48,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       ),
       body: Column(
         children: [
+          if (state.pendingComfort != null)
+  ComfortCard(
+    message: state.pendingComfort!.message,
+    persona: state.pendingComfort!.persona,
+    onDismiss: () => ref.read(chatControllerProvider.notifier).dismissComfort(),
+  ),
           if (state.messages.isEmpty) ...[
             const SizedBox(height: 12),
             Text("What's in your mind lately?", style: Theme.of(context).textTheme.bodyMedium),
