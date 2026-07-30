@@ -12,7 +12,20 @@
           "package_name": "com.calmbuddy"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1096179015188-tigel7l5d54erp0o7hi4357d5u1ruurl.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.calmbuddy",
+            "certificate_hash": "2d74c5f9709d99a384c951c3f7275b29185ea5fd"
+          }
+        },
+        {
+          "client_id": "1096179015188-c08t61qc9nk5k1hqf7e8gs482e3rnovm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBeMxMTb2F_WUCZQTGxV1aPTvza7KfAm38"
@@ -20,7 +33,41 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1096179015188-c08t61qc9nk5k1hqf7e8gs482e3rnovm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096179015188:android:65eb89ab09f1b0c9f05101",
+        "android_client_info": {
+          "package_name": "com.calmbuddy.calmbuddy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1096179015188-c08t61qc9nk5k1hqf7e8gs482e3rnovm.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBeMxMTb2F_WUCZQTGxV1aPTvza7KfAm38"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1096179015188-c08t61qc9nk5k1hqf7e8gs482e3rnovm.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

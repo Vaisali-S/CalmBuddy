@@ -5,7 +5,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'app.dart';
 import 'config/startup_status.dart';
-
+import 'firebase_options.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -50,7 +50,9 @@ Future<void> _initializeApp() async {
   }
 
   try {
-    await Firebase.initializeApp();
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
     AppStartupStatus.firebaseReady = true;
   } catch (error, stackTrace) {
     AppStartupStatus.recordError('Firebase is not configured for this platform.', error, stackTrace);
