@@ -19,7 +19,7 @@ class ComfortCard extends StatelessWidget {
       decoration: BoxDecoration(
         gradient: AppGradients.accent(c),
         borderRadius: BorderRadius.circular(20),
-        boxShadow: [BoxShadow(color: c.accentStart.withOpacity(0.35), blurRadius: 20, offset: const Offset(0, 8))],
+        boxShadow: [BoxShadow(color: c.accentStart.withValues(alpha: 0.35), blurRadius: 20, offset: const Offset(0, 8))],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

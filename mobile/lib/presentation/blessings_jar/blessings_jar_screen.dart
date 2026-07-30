@@ -9,41 +9,49 @@ class BlessingsJarScreen extends ConsumerWidget {
 
   Future<void> _addEntry(BuildContext context, WidgetRef ref) async {
     final ctrl = TextEditingController();
-    final result = await showModalBottomSheet<String>(
-      context: context,
-      isScrollControlled: true,
-      builder: (context) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom, left: 20, right: 20, top: 20),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('What are you grateful for?', style: Theme.of(context).textTheme.headlineSmall),
-            const SizedBox(height: 12),
-            TextField(controller: ctrl, autofocus: true, maxLines: 3, decoration: const InputDecoration(border: OutlineInputBorder())),
-            const SizedBox(height: 12),
-            SizedBox(
-              width: double.infinity,
-              child: FilledButton(onPressed: () => Navigator.pop(context, ctrl.text), child: const Text('Add to Jar')),
-            ),
-            const SizedBox(height: 20),
-          ],
+    try {
+      final result = await showModalBottomSheet<String>(
+        context: context,
+        isScrollControlled: true,
+        builder: (context) => Padding(
+          padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom, left: 20, right: 20, top: 20),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('What are you grateful for?', style: Theme.of(context).textTheme.headlineSmall),
+              const SizedBox(height: 12),
+              TextField(controller: ctrl, autofocus: true, maxLines: 3, decoration: const InputDecoration(border: OutlineInputBorder())),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(onPressed: () => Navigator.pop(context, ctrl.text), child: const Text('Add to Jar')),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
         ),
-      ),
-    );
-    if (result != null && result.trim().isNotEmpty) {
+      );
+      if (result == null || result.trim().isEmpty) return;
+
       final milestone = await ref.read(blessingRepositoryProvider).add(result.trim());
       ref.invalidate(blessingsProvider);
       if (milestone != null && context.mounted) {
-        showDialog(
+        showDialog<void>(
           context: context,
           builder: (context) => AlertDialog(
-            title: const Text('🎉 Milestone reached!'),
+            title: const Text('Milestone reached!'),
             content: Text("You've filled your jar with $milestone moments worth remembering."),
             actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Nice!'))],
           ),
         );
       }
+    } on Exception catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
+      }
+    } finally {
+      ctrl.dispose();
     }
   }
 
@@ -61,7 +69,10 @@ class BlessingsJarScreen extends ConsumerWidget {
       ),
       body: dataAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, __) => Center(child: Text('Could not load your jar', style: Theme.of(context).textTheme.bodyMedium)),
+        error: (_, __) => _LoadError(
+          message: 'Could not load your jar',
+          onRetry: () => ref.invalidate(blessingsProvider),
+        ),
         data: (data) {
           final capacity = data.nextMilestone ?? (data.count + 5).clamp(10, 999);
           return ListView(
@@ -80,21 +91,24 @@ class BlessingsJarScreen extends ConsumerWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: 40),
                   child: Center(
-                    child: Text('Fill your Blessings Jar with moments worth remembering.',
-                        textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+                    child: Text(
+                      'Fill your Blessings Jar with moments worth remembering.',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
                   ),
                 )
               else
-                ...data.entries.map((e) => Container(
+                ...data.entries.map((entry) => Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(color: c.surface, borderRadius: BorderRadius.circular(16)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(e.content, style: Theme.of(context).textTheme.bodyLarge),
+                          Text(entry.content, style: Theme.of(context).textTheme.bodyLarge),
                           const SizedBox(height: 6),
-                          Text('${e.createdAt.day}/${e.createdAt.month}/${e.createdAt.year}',
+                          Text('${entry.createdAt.day}/${entry.createdAt.month}/${entry.createdAt.year}',
                               style: TextStyle(fontSize: 12, color: c.textMuted)),
                         ],
                       ),
@@ -102,6 +116,30 @@ class BlessingsJarScreen extends ConsumerWidget {
             ],
           );
         },
+      ),
+    );
+  }
+}
+
+class _LoadError extends StatelessWidget {
+  final String message;
+  final VoidCallback onRetry;
+
+  const _LoadError({required this.message, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodyMedium),
+            const SizedBox(height: 12),
+            FilledButton.tonal(onPressed: onRetry, child: const Text('Try again')),
+          ],
+        ),
       ),
     );
   }

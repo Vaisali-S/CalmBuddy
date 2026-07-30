@@ -30,10 +30,12 @@ class AIPreferences {
   factory AIPreferences.fromJson(Map<String, dynamic> json) => AIPreferences(
         companionStyle: json['companionStyle'] ?? 'Supportive',
         voice: json['voice'] ?? 'Ara',
-        reminderTimes: List<String>.from(json['reminderTimes'] ?? ['Morning']),
+        reminderTimes: (json['reminderTimes'] as List<dynamic>? ?? ['Morning'])
+            .map((item) => item.toString())
+            .toList(),
         memoryEnabled: json['memoryEnabled'] ?? true,
         notificationsEnabled: json['notificationsEnabled'] ?? true,
         comfortVoice: json['comfortVoice'] ?? 'Self',
-        comfortVoiceCustomName: json['comfortVoiceCustomName'],
+        comfortVoiceCustomName: json['comfortVoiceCustomName']?.toString(),
       );
 }

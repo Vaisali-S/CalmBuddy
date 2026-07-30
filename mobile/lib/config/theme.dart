@@ -68,11 +68,11 @@ class CalmBuddyTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: c.textMuted.withOpacity(0.15)),
+          borderSide: BorderSide(color: c.textMuted.withValues(alpha: 0.15)),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: c.textMuted.withOpacity(0.15)),
+          borderSide: BorderSide(color: c.textMuted.withValues(alpha: 0.15)),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),

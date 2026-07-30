@@ -6,7 +6,8 @@ class NotificationRepository {
   NotificationRepository(this._api);
 
   Future<List<NotificationItem>> getAll() async {
-    final res = await _api.get('/api/comfort') as List<dynamic>;
-    return res.map((e) => NotificationItem.fromJson(e)).toList();
+    final res = await _api.get('/api/comfort');
+    final items = res is List<dynamic> ? res : [];
+    return items.whereType<Map<String, dynamic>>().map(NotificationItem.fromJson).toList();
   }
 }

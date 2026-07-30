@@ -14,9 +14,10 @@ class DailyRecommendation {
 
   factory DailyRecommendation.fromJson(Map<String, dynamic> json) => DailyRecommendation(
         dominantEmotion: json['dominantEmotion'] ?? 'neutral',
-        personalNote: json['personalNote'],
+        personalNote: json['personalNote']?.toString(),
         activities: (json['activities'] as List<dynamic>? ?? [])
-            .map((a) => ActivitySuggestion.fromJson(a))
+            .whereType<Map<String, dynamic>>()
+            .map(ActivitySuggestion.fromJson)
             .toList(),
       );
 }

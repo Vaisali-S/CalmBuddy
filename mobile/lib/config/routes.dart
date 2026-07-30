@@ -1,12 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../presentation/splash/splash_screen.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
 import '../presentation/auth/signup_screen.dart';
 import '../presentation/auth/login_screen.dart';
 import '../presentation/ai_preferences/ai_preferences_screen.dart';
-import '../presentation/home/home_screen.dart';
 import '../presentation/chat/chat_screen.dart';
 import '../presentation/dashboard/progress_dashboard_screen.dart';
 import '../presentation/journal/emotional_journal_screen.dart';

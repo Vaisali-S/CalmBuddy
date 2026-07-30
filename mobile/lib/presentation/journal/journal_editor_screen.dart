@@ -47,9 +47,21 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
       await ref.read(journalDraftStoreProvider).deleteDraft(_draftId);
       ref.invalidate(journalEntriesProvider);
       if (mounted) context.pop();
+    } on Exception catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error.toString())));
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  @override
+  void dispose() {
+    _contentCtrl.removeListener(_autosave);
+    _titleCtrl.removeListener(_autosave);
+    _titleCtrl.dispose();
+    _contentCtrl.dispose();
+    super.dispose();
   }
 
   @override

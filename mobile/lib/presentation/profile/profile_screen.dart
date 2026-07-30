@@ -7,6 +7,25 @@ import '../../config/providers.dart';
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
+  void _showInfoSheet(BuildContext context, String title, String body) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (context) => Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: Theme.of(context).textTheme.headlineSmall),
+            const SizedBox(height: 12),
+            Text(body),
+            const SizedBox(height: 12),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final c = Theme.of(context).calmColors;
@@ -28,7 +47,7 @@ class ProfileScreen extends ConsumerWidget {
             children: [
               CircleAvatar(
                 radius: 32,
-                backgroundColor: c.accentStart.withOpacity(0.15),
+                backgroundColor: c.accentStart.withValues(alpha: 0.15),
                 child: Text(
                   (user?.displayName?.isNotEmpty == true ? user!.displayName![0] : 'A').toUpperCase(),
                   style: TextStyle(fontSize: 24, color: c.accentStart, fontWeight: FontWeight.w700),
@@ -44,7 +63,7 @@ class ProfileScreen extends ConsumerWidget {
                   ],
                 ),
               ),
-              TextButton(onPressed: () {}, child: const Text('Edit')),
+              TextButton(onPressed: () => context.push('/ai-preferences'), child: const Text('Edit')),
             ],
           ),
           const SizedBox(height: 24),
@@ -53,15 +72,30 @@ class ProfileScreen extends ConsumerWidget {
             child: Column(
               children: [
                 tile(Icons.timeline, 'Your Activity', () => context.push('/dashboard')),
-                tile(Icons.favorite_border, 'Favourites', () {}),
+                tile(Icons.favorite_border, 'Favourites', () => context.push('/blessings-jar')),
                 tile(Icons.tune, 'AI Preferences', () => context.push('/ai-preferences')),
-                tile(Icons.security_outlined, 'Device Permissions', () {}),
+                tile(
+                  Icons.security_outlined,
+                  'Device Permissions',
+                  () => _showInfoSheet(
+                    context,
+                    'Device Permissions',
+                    'CalmBuddy works without special device permissions. Notification preferences can be adjusted from Settings.',
+                  ),
+                ),
                 tile(Icons.settings_outlined, 'Settings', () => context.push('/settings')),
               ],
             ),
           ),
           const SizedBox(height: 20),
-          TextButton(onPressed: () {}, child: const Text('+ Add account')),
+          TextButton(
+            onPressed: () => _showInfoSheet(
+              context,
+              'Add account',
+              'Sign out first, then sign in with another account.',
+            ),
+            child: const Text('+ Add account'),
+          ),
           TextButton(
             onPressed: () async {
               await ref.read(authServiceProvider).signOut();

@@ -6,7 +6,8 @@ class MoodRepository {
   MoodRepository(this._api);
 
   Future<List<MoodEntry>> getTimeline() async {
-    final res = await _api.get('/api/mood/timeline') as List<dynamic>;
-    return res.map((e) => MoodEntry.fromJson(e)).toList();
+    final res = await _api.get('/api/mood/timeline');
+    final items = res is List<dynamic> ? res : [];
+    return items.whereType<Map<String, dynamic>>().map(MoodEntry.fromJson).toList();
   }
 }

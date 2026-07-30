@@ -7,7 +7,7 @@ plugins {
 android {
     namespace = "com.calmbuddy.calmbuddy"
     compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    ndkVersion = "30.0.15729638"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -24,10 +24,6 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
-        // PASTE THIS NEW BLOCK HERE:
-        ndk {
-            abiFilters.add("x86_64")
-        }
     }
 
 

@@ -36,7 +36,7 @@ class JarVisual extends StatelessWidget {
               ),
             ),
           ),
-          CustomPaint(size: const Size(160, 200), painter: _JarOutlinePainter(color: c.textMuted.withOpacity(0.3))),
+          CustomPaint(size: const Size(160, 200), painter: _JarOutlinePainter(color: c.textMuted.withValues(alpha: 0.3))),
           Positioned(
             bottom: 90,
             child: Text('$count', style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, color: fillRatio > 0.45 ? Colors.white : c.textPrimary)),
@@ -51,7 +51,7 @@ class _JarClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {
     final path = Path();
-    final r = 24.0;
+    const r = 24.0;
     path.moveTo(0, r);
     path.quadraticBezierTo(0, 0, r, 0);
     path.lineTo(size.width - r, 0);
@@ -75,7 +75,7 @@ class _JarOutlinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 3;
-    final r = 24.0;
+    const r = 24.0;
     final path = Path();
     path.moveTo(0, r);
     path.quadraticBezierTo(0, 0, r, 0);

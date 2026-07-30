@@ -7,7 +7,7 @@ class ComfortMessage {
 
   factory ComfortMessage.fromJson(Map<String, dynamic> json) => ComfortMessage(
         id: json['id']?.toString() ?? json['_id']?.toString() ?? '',
-        message: json['message'],
-        persona: json['persona'],
+        message: json['message']?.toString() ?? '',
+        persona: json['persona']?.toString() ?? 'Self',
       );
 }

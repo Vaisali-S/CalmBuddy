@@ -11,12 +11,15 @@ class ConversationSummary {
     required this.dominantEmotion, required this.messageCount, required this.updatedAt,
   });
 
-  factory ConversationSummary.fromJson(Map<String, dynamic> json) => ConversationSummary(
-        id: json['id'],
-        title: json['title'],
-        preview: json['preview'] ?? '',
-        dominantEmotion: json['dominantEmotion'] ?? 'neutral',
-        messageCount: json['messageCount'] ?? 0,
-        updatedAt: DateTime.parse(json['updatedAt']),
-      );
+  factory ConversationSummary.fromJson(Map<String, dynamic> json) {
+    final updated = DateTime.tryParse(json['updatedAt']?.toString() ?? '');
+    return ConversationSummary(
+      id: json['id']?.toString() ?? json['_id']?.toString() ?? '',
+      title: json['title']?.toString().isNotEmpty == true ? json['title'].toString() : 'Conversation',
+      preview: json['preview']?.toString() ?? '',
+      dominantEmotion: json['dominantEmotion']?.toString() ?? 'neutral',
+      messageCount: (json['messageCount'] as num?)?.toInt() ?? 0,
+      updatedAt: updated ?? DateTime.now(),
+    );
+  }
 }

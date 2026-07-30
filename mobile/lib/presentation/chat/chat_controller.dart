@@ -32,16 +32,21 @@ class ChatController extends StateNotifier<ChatState> {
     try {
       final repo = ref.read(chatRepositoryProvider);
       final res = await repo.sendMessage(conversationId: state.conversationId, message: text.trim());
-      final reply = ChatMessage(role: 'assistant', content: res['reply'], emotion: res['emotion']);
+      final replyText = res['reply']?.toString().trim();
+      final reply = ChatMessage(
+        role: 'assistant',
+        content: replyText?.isNotEmpty == true ? replyText! : "I'm here with you. Tell me a little more.",
+        emotion: res['emotion']?.toString(),
+      );
 
       ComfortMessage? comfort;
-      if (res['comfortMessage'] != null) {
+      if (res['comfortMessage'] is Map<String, dynamic>) {
         comfort = ComfortMessage.fromJson(res['comfortMessage']);
       }
 
       state = state.copyWith(
         messages: [...state.messages, reply],
-        conversationId: res['conversationId'],
+        conversationId: res['conversationId']?.toString(),
         sending: false,
         pendingComfort: comfort,
       );

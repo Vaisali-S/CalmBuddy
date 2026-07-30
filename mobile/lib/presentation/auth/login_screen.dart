@@ -18,12 +18,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _error;
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_formKey.currentState?.validate() != true) return;
     setState(() { _loading = true; _error = null; });
     try {
       await ref.read(authServiceProvider).login(email: _email.text.trim(), password: _password.text.trim());
       if (mounted) context.go('/home');
-    } on Exception catch (e) {
+    } on Exception {
       setState(() => _error = 'Incorrect email or password');
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -31,13 +31,22 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _google() async {
-    setState(() => _loading = true);
+    setState(() { _loading = true; _error = null; });
     try {
       final cred = await ref.read(authServiceProvider).signInWithGoogle();
       if (cred != null && mounted) context.go('/home');
+    } on Exception catch (error) {
+      if (mounted) setState(() => _error = error.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  @override
+  void dispose() {
+    _email.dispose();
+    _password.dispose();
+    super.dispose();
   }
 
   @override
@@ -74,10 +83,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   child: TextButton(
                     onPressed: () async {
                       if (_email.text.trim().isEmpty) return;
-                      await ref.read(authServiceProvider).resetPassword(_email.text.trim());
-                      if (mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Password reset email sent')));
+                      final messenger = ScaffoldMessenger.of(context);
+                      try {
+                        await ref.read(authServiceProvider).resetPassword(_email.text.trim());
+                        if (!mounted) return;
+                        messenger.showSnackBar(
+                          const SnackBar(content: Text('Password reset email sent')),
+                        );
+                      } on Exception catch (error) {
+                        if (mounted) setState(() => _error = error.toString());
                       }
                     },
                     child: const Text('Forgot Password?'),
@@ -90,7 +104,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 const SizedBox(height: 8),
                 GradientButton(label: 'Login', onPressed: _submit, loading: _loading),
                 const SizedBox(height: 16),
-                Row(children: const [Expanded(child: Divider()), Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('or')), Expanded(child: Divider())]),
+                const Row(children: [Expanded(child: Divider()), Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('or')), Expanded(child: Divider())]),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: _loading ? null : _google,

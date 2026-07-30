@@ -8,10 +8,10 @@ class NotificationItem {
   NotificationItem({required this.id, required this.message, required this.persona, required this.read, required this.createdAt});
 
   factory NotificationItem.fromJson(Map<String, dynamic> json) => NotificationItem(
-        id: json['_id'],
-        message: json['message'],
-        persona: json['persona'],
-        read: json['read'] ?? false,
-        createdAt: DateTime.parse(json['createdAt']),
+        id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+        message: json['message']?.toString() ?? '',
+        persona: json['persona']?.toString() ?? 'Self',
+        read: json['read'] == true,
+        createdAt: DateTime.tryParse(json['createdAt']?.toString() ?? '') ?? DateTime.now(),
       );
 }

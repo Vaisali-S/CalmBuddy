@@ -20,7 +20,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   String? _error;
 
   Future<void> _submit() async {
-    if (!_formKey.currentState!.validate()) return;
+    if (_formKey.currentState?.validate() != true) return;
     setState(() { _loading = true; _error = null; });
     try {
       await ref.read(authServiceProvider).signUp(
@@ -37,13 +37,24 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
   }
 
   Future<void> _google() async {
-    setState(() => _loading = true);
+    setState(() { _loading = true; _error = null; });
     try {
       final cred = await ref.read(authServiceProvider).signInWithGoogle();
       if (cred != null && mounted) context.go('/ai-preferences');
+    } on Exception catch (error) {
+      if (mounted) setState(() => _error = error.toString());
     } finally {
       if (mounted) setState(() => _loading = false);
     }
+  }
+
+  @override
+  void dispose() {
+    _username.dispose();
+    _email.dispose();
+    _password.dispose();
+    _confirm.dispose();
+    super.dispose();
   }
 
   @override
@@ -95,7 +106,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                 const SizedBox(height: 24),
                 GradientButton(label: 'Continue', onPressed: _submit, loading: _loading),
                 const SizedBox(height: 16),
-                Row(children: const [Expanded(child: Divider()), Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('or')), Expanded(child: Divider())]),
+                const Row(children: [Expanded(child: Divider()), Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('or')), Expanded(child: Divider())]),
                 const SizedBox(height: 16),
                 OutlinedButton.icon(
                   onPressed: _loading ? null : _google,

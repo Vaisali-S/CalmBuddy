@@ -14,9 +14,9 @@ class AppUser {
       };
 
   factory AppUser.fromJson(Map<String, dynamic> json) => AppUser(
-        uid: json['uid'],
-        email: json['email'],
-        username: json['username'],
-        photoUrl: json['photoUrl'],
+        uid: json['uid']?.toString() ?? json['id']?.toString() ?? '',
+        email: json['email']?.toString(),
+        username: json['username']?.toString(),
+        photoUrl: json['photoUrl']?.toString(),
       );
 }

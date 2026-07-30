@@ -76,11 +76,11 @@ class HomeScreen extends ConsumerWidget {
                 builder: (context, ref, _) {
                   final recAsync = ref.watch(todayRecommendationProvider);
                   return recAsync.when(
-                    loading: () => _EmptyStateCard(title: 'Loading...', subtitle: 'Personalizing your suggestions.'),
-                    error: (_, __) => _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you."),
+                    loading: () => const _EmptyStateCard(title: 'Loading...', subtitle: 'Personalizing your suggestions.'),
+                    error: (_, __) => const _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you."),
                     data: (rec) {
                       if (rec.activities.isEmpty) {
-                        return _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you.");
+                        return const _EmptyStateCard(title: 'No Recommendations', subtitle: "We'll personalize suggestions as we learn more about you.");
                       }
                       return Column(
                         children: [
@@ -126,11 +126,11 @@ class HomeScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 10),
               moodAsync.when(
-                loading: () => _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Loading...'),
-                error: (_, __) => _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Unable to load right now.'),
+                loading: () => const _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Loading...'),
+                error: (_, __) => const _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Unable to load right now.'),
                 data: (entries) {
                   if (entries.isEmpty) {
-                    return _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Chat a few times to see your trend here.');
+                    return const _EmptyStateCard(title: 'Monthly Mood', subtitle: 'Chat a few times to see your trend here.');
                   }
                   return GestureDetector(
                     onTap: () => context.push('/dashboard'),
@@ -158,7 +158,7 @@ class HomeScreen extends ConsumerWidget {
               const SizedBox(height: 24),
               GestureDetector(
                 onTap: () => context.push('/blessings-jar'),
-                child: _EmptyStateCard(title: 'Blessings Jar', subtitle: 'View your best moments'),
+                child: const _EmptyStateCard(title: 'Blessings Jar', subtitle: 'View your best moments'),
               ),
             ],
           ),

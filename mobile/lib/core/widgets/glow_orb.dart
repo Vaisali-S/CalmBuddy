@@ -15,7 +15,7 @@ class GlowOrb extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: AppGradients.accent(c),
         boxShadow: [
-          BoxShadow(color: c.accentStart.withOpacity(0.4), blurRadius: 40, spreadRadius: 4),
+          BoxShadow(color: c.accentStart.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 4),
         ],
       ),
     );

@@ -34,26 +34,33 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   }
 
   @override
+  void dispose() {
+    _inputCtrl.dispose();
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final state = ref.watch(chatControllerProvider);
     final c = Theme.of(context).calmColors;
 
     return Scaffold(
       appBar: AppBar(
-        title: Row(children: [
-          const GlowOrb(size: 32),
-          const SizedBox(width: 10),
-          const Text('Hi, Adeline!'),
+        title: const Row(children: [
+          GlowOrb(size: 32),
+          SizedBox(width: 10),
+          Text('Hi, Adeline!'),
         ]),
       ),
       body: Column(
         children: [
           if (state.pendingComfort != null)
-  ComfortCard(
-    message: state.pendingComfort!.message,
-    persona: state.pendingComfort!.persona,
-    onDismiss: () => ref.read(chatControllerProvider.notifier).dismissComfort(),
-  ),
+            ComfortCard(
+              message: state.pendingComfort!.message,
+              persona: state.pendingComfort!.persona,
+              onDismiss: () => ref.read(chatControllerProvider.notifier).dismissComfort(),
+            ),
           if (state.messages.isEmpty) ...[
             const SizedBox(height: 12),
             Text("What's in your mind lately?", style: Theme.of(context).textTheme.bodyMedium),

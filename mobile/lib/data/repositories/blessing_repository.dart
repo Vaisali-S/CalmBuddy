@@ -6,12 +6,13 @@ class BlessingRepository {
   BlessingRepository(this._api);
 
   Future<BlessingsData> getAll() async {
-    final res = await _api.get('/api/blessings') as Map<String, dynamic>;
-    return BlessingsData.fromJson(res);
+    final res = await _api.get('/api/blessings');
+    return BlessingsData.fromJson(res is Map<String, dynamic> ? res : <String, dynamic>{});
   }
 
   Future<int?> add(String content) async {
-    final res = await _api.post('/api/blessings', {'content': content}) as Map<String, dynamic>;
-    return res['newMilestone'] as int?;
+    final res = await _api.post('/api/blessings', {'content': content});
+    if (res is! Map<String, dynamic>) return null;
+    return (res['newMilestone'] as num?)?.toInt();
   }
 }

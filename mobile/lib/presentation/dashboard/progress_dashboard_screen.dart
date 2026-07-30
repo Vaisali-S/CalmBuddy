@@ -76,7 +76,7 @@ class ProgressDashboardScreen extends ConsumerWidget {
                           belowBarData: BarAreaData(
                             show: true,
                             gradient: LinearGradient(
-                              colors: [c.accentStart.withOpacity(0.2), c.accentStart.withOpacity(0.0)],
+                              colors: [c.accentStart.withValues(alpha: 0.2), c.accentStart.withValues(alpha: 0)],
                               begin: Alignment.topCenter, end: Alignment.bottomCenter,
                             ),
                           ),

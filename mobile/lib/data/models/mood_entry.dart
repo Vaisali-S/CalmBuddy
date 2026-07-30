@@ -7,9 +7,9 @@ class MoodEntry {
   MoodEntry({required this.date, required this.avgScore, required this.dominantEmotion, required this.count});
 
   factory MoodEntry.fromJson(Map<String, dynamic> json) => MoodEntry(
-        date: DateTime.parse(json['date']),
-        avgScore: (json['avgScore'] as num).toDouble(),
-        dominantEmotion: json['dominantEmotion'],
-        count: json['count'],
+        date: DateTime.tryParse(json['date']?.toString() ?? '') ?? DateTime.now(),
+        avgScore: (json['avgScore'] as num?)?.toDouble() ?? 0,
+        dominantEmotion: json['dominantEmotion']?.toString() ?? 'neutral',
+        count: (json['count'] as num?)?.toInt() ?? 0,
       );
 }

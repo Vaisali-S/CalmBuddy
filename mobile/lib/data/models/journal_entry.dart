@@ -15,13 +15,18 @@ class JournalEntry {
     this.isDraft = false,
   });
 
-  factory JournalEntry.fromJson(Map<String, dynamic> json) => JournalEntry(
-        id: json['_id'],
-        title: json['title'] ?? '',
-        content: json['content'],
-        emotion: json['emotion'] ?? 'neutral',
-        entryDate: DateTime.parse(json['entryDate']),
-      );
+  factory JournalEntry.fromJson(Map<String, dynamic> json) {
+    final parsedDate = DateTime.tryParse(
+      json['entryDate']?.toString() ?? json['createdAt']?.toString() ?? '',
+    );
+    return JournalEntry(
+      id: json['_id']?.toString() ?? json['id']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      content: json['content']?.toString() ?? '',
+      emotion: json['emotion']?.toString() ?? 'neutral',
+      entryDate: parsedDate ?? DateTime.now(),
+    );
+  }
 
   Map<String, dynamic> toDraftJson() => {
         'id': id,
@@ -30,11 +35,14 @@ class JournalEntry {
         'entryDate': entryDate.toIso8601String(),
       };
 
-  factory JournalEntry.fromDraftJson(Map<dynamic, dynamic> json) => JournalEntry(
-        id: json['id'],
-        title: json['title'] ?? '',
-        content: json['content'],
-        entryDate: DateTime.parse(json['entryDate']),
-        isDraft: true,
-      );
+  factory JournalEntry.fromDraftJson(Map<dynamic, dynamic> json) {
+    final parsedDate = DateTime.tryParse(json['entryDate']?.toString() ?? '');
+    return JournalEntry(
+      id: json['id']?.toString() ?? '',
+      title: json['title']?.toString() ?? '',
+      content: json['content']?.toString() ?? '',
+      entryDate: parsedDate ?? DateTime.now(),
+      isDraft: true,
+    );
+  }
 }

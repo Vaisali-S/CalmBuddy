@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../config/theme.dart';
 import '../../config/providers.dart';
 import '../../core/utils/emotion_style.dart';
-import '../../data/models/journal_entry.dart';
 
 class EmotionalJournalScreen extends ConsumerWidget {
   const EmotionalJournalScreen({super.key});
