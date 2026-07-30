@@ -16,6 +16,7 @@ import '../presentation/notifications/notifications_screen.dart';
 import '../presentation/blessings_jar/blessings_jar_screen.dart';
 import '../presentation/profile/profile_screen.dart';
 import '../presentation/settings/settings_screen.dart';
+import '../presentation/shell/main_shell.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -25,7 +26,7 @@ final appRouter = GoRouter(
     GoRoute(path: '/signup', builder: (c, s) => const SignUpScreen()),
     GoRoute(path: '/login', builder: (c, s) => const LoginScreen()),
     GoRoute(path: '/ai-preferences', builder: (c, s) => const AIPreferencesScreen()),
-    GoRoute(path: '/home', builder: (c, s) => const HomeScreen()),
+    GoRoute(path: '/home', builder: (c, s) => const MainShell()),
     GoRoute(path: '/chat', builder: (c, s) => const ChatScreen()),
     GoRoute(path: '/dashboard', builder: (c, s) => const ProgressDashboardScreen()),
     GoRoute(path: '/journal', builder: (c, s) => const EmotionalJournalScreen()),

@@ -14,7 +14,7 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
 
-    defaultConfig {
+        defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "com.calmbuddy.calmbuddy"
         // You can update the following values to match your application needs.
@@ -23,7 +23,13 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+
+        // PASTE THIS NEW BLOCK HERE:
+        ndk {
+            abiFilters.add("x86_64")
+        }
     }
+
 
     buildTypes {
         release {
